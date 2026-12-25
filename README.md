@@ -1,9 +1,20 @@
-# Job Market AI — CNN/VAE Skill Intelligence Engine
+# Job Market AI: skill intelligence engine
 
 A skill-intelligence system that parses a candidate's CV/resume and matches it against a learned
 taxonomy of job skills and profiles. It combines a supervised **profile classifier** with a
 **skill VAE** (variational autoencoder) trained on job postings, developer surveys, and resume
 data, and serves inference through a small FastAPI app.
+
+The exported model covers **31 job profiles** and a vocabulary of **2,371 skills**.
+
+```mermaid
+flowchart LR
+    A["CV as PDF<br/>or typed skills"] --> B["Parser and<br/>skill normalizer"]
+    B --> C["Skill encoder<br/>PyTorch embeddings"]
+    C --> D["Profile classifier<br/>which roles fit"]
+    C --> E["Skill VAE<br/>what to learn next"]
+    C --> F["Job match score<br/>0 to 100"]
+```
 
 ## Project structure
 
